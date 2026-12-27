@@ -1,137 +1,58 @@
-# Workshop 1 – Training Institute (Students + Courses CRUD)
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-This is the complete `workshop1` Laravel 13 project with all Workshop 1 code
-already added. `vendor/` and `node_modules/` are not included (they are huge and
-get downloaded on your machine), so you need to run the first-time setup below.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## First-time setup (run in the WSL terminal)
+## About Laravel
 
-1. Copy this folder into your Linux home so it is at `~/workshop1`.
-2. Install PHP packages:
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-       cd ~/workshop1
-       composer install
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-3. Generate the app key:
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-       php artisan key:generate
+## Learning Laravel
 
-4. Open `.env` and check the database lines match your MySQL
-   (username/password may not be root/empty):
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-       DB_CONNECTION=mysql
-       DB_HOST=127.0.0.1
-       DB_PORT=3306
-       DB_DATABASE=WorkshopDB
-       DB_USERNAME=root
-       DB_PASSWORD=
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-5. In DBeaver run `CREATE DATABASE WorkshopDB;`
-6. Create the tables:
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-       php artisan migrate
+## Agentic Development
 
-7. Start the server:
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
-       php artisan serve
+```bash
+composer require laravel/boost --dev
 
-8. Open http://127.0.0.1:8000/students and http://127.0.0.1:8000/courses
+php artisan boost:install
+```
 
-Do NOT run `php artisan make:model Student -m` or `make:model Course -m`;
-the models and migrations are already here.
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-## Workshop 1 files (the ones added/changed)
+## Contributing
 
-| File | What it is |
-|---|---|
-| app/Models/Student.php | Student model ($fillable) |
-| app/Models/Course.php | Course model ($fillable + is_active cast to boolean) |
-| database/migrations/2026_10_04_000001_create_students_table.php | students table |
-| database/migrations/2026_10_04_000002_create_courses_table.php | courses table |
-| routes/web.php | All Student + Course routes |
-| resources/views/student/*.blade.php | list, create, detail, edit pages for students |
-| resources/views/course/*.blade.php | list, create, detail, edit pages for courses |
-| .env / .env.example | set to MySQL + WorkshopDB |
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Small fixes compared to the workshop draft
+## Code of Conduct
 
-1. Routes use `/students` everywhere. The draft mixed `/student/create` and
-   `/students/create`, so the links would 404.
-2. `/students/create` is defined BEFORE `/students/{id}`. Otherwise Laravel
-   treats the word "create" as an id.
-3. The list route has `->name('students.index')`, because the POST route uses
-   `redirect()->route('students.index')`.
-4. `use Illuminate\Validation\Rule;` is imported (needed for the edit route).
-5. Create validation has `unique:students,email`, so a duplicate email shows a
-   nice error instead of a database crash.
-6. The branch name: the draft uses `Workshop1` in one place and `workshop1` in
-   another. Git branch names are case-sensitive, so use whatever your GitHub
-   guideline says, consistently.
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Course table design
+## Security Vulnerabilities
 
-| Field | Column | Validation |
-|---|---|---|
-| name | string | required, max 255 |
-| description | text, nullable | nullable, max 1000 |
-| duration | integer (weeks) | required, integer, min 1 |
-| fee | decimal(10,2) | required, numeric, min 0 |
-| difficulty | enum Easy/Medium/Hard | required, in:Easy,Medium,Hard |
-| is_active | boolean, default true | required, boolean |
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-The is_active checkbox uses a hidden input with value 0 before the checkbox.
-An unticked checkbox sends nothing, so the hidden input makes sure 0 is sent.
+## License
 
-## Answers to the "Things to understand" questions
-
-**What does `old('name')` do?**
-When validation fails, Laravel redirects back to the form. `old('name')` puts
-back what the user typed so they don't have to retype everything. In the edit
-form, `old('name', $student->name)` means "use what they typed, otherwise use
-the value from the database".
-
-**Why is POST used in the form?**
-GET puts data in the URL and is for reading. POST sends data in the request
-body and is for creating/changing data on the server.
-
-**`Request $request`, `$request->input()`, `Student::create()`**
-`$request` is the incoming HTTP request. `$request->input([...])` reads the form
-fields. `Student::create($data)` runs an SQL INSERT into the students table.
-
-**Where does `session('success')` come from?**
-From `redirect()->with('success', '...')` in the route. The message is "flashed"
-into the session for exactly one more request, shown once, then deleted.
-
-**Where does `$students` come from in the list view?**
-The route runs `Student::all()` and passes it with
-`view('student.list', ['students' => $students])`.
-
-**`@forelse`, `@empty`, `@endforelse`**
-Like a foreach loop, but if the list is empty it shows the `@empty` part
-("No students found.") instead.
-
-**`{{ $student->name }}`**
-Prints the value, escaped for HTML, so someone typing `<script>` can't break
-or hack the page.
-
-**`@csrf`**
-Adds a hidden secret token to the form. Laravel rejects POST/PUT/DELETE requests
-without it (error 419). It stops other websites from submitting forms as you.
-
-**`@method('PUT')` / `@method('DELETE')`**
-HTML forms only support GET and POST. This adds a hidden `_method` field, so the
-browser sends POST but Laravel treats it as PUT or DELETE (method spoofing).
-
-**`findOrFail($id)`**
-Finds the record by id. If it doesn't exist, Laravel shows a 404 page.
-
-**`Rule::unique('students')->ignore($student->id)`**
-When editing, the student's own email already exists in the table. This tells
-Laravel to skip the current student when checking for duplicates.
-
-## Pages to test (after `php artisan serve`)
-
-- http://127.0.0.1:8000/students
-- http://127.0.0.1:8000/students/create
-- http://127.0.0.1:8000/courses
-- http://127.0.0.1:8000/courses/create
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    // These are the fields we are allowed to fill using Student::create() and ->update()
     protected $fillable = [
         'name',
         'email',
@@ -14,4 +14,19 @@ class Student extends Model
         'address',
         'date_of_birth',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'date_of_birth' => 'date',
+        ];
+    }
+
+    /**
+     * Age in years, worked out from date_of_birth (null if no date of birth).
+     */
+    protected function age(): Attribute
+    {
+        return Attribute::get(fn () => $this->date_of_birth?->age);
+    }
 }
