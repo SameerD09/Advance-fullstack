@@ -9,11 +9,6 @@
         </a>
     </x-page-header>
 
-    @if(session('success'))
-    <x-alert>
-        {{ session('success') }}
-    </x-alert>
-    @endif
 
     <div class="card">
 
@@ -62,18 +57,9 @@
                                     Edit
                                 </a>
 
-                                <form action="{{ route('tasks.destroy', $task) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this task?')">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button class="btn btn-danger">
-                                        Delete
-                                    </button>
-
-                                </form>
+                                <x-delete-form
+                                    :action="route('tasks.destroy', $task)"
+                                    confirm="Delete this task?" />
 
                             </div>
                         </td>
