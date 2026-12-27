@@ -1,78 +1,55 @@
+{{-- Workshop 6: the form sits in a white panel - full width on mobile, max-w-2xl on larger screens --}}
 <x-layouts.app title="Edit Task">
 
-    <x-page-header
-        title="Edit Task"
-        description="Update the details of your task" />
+    <div class="mx-auto w-full max-w-2xl">
 
-    <div class="card">
+        <x-page-header
+            title="Edit Task"
+            description="Update the details of your task" />
 
-        <form action="{{ route('tasks.update', $task) }}"
-            method="POST">
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
-            @csrf
-            @method('PUT')
+            <form action="{{ route('tasks.update', $task) }}" method="POST">
 
-            <x-form.input
-                label="Task Title"
-                name="title"
-                :value="$task->title" />
+                @csrf
+                @method('PUT')
 
-            <div class="form-group">
+                <x-form.input
+                    label="Task Title"
+                    name="title"
+                    :value="$task->title" />
 
-                <label class="form-label">Description</label>
+                <x-form.textarea
+                    label="Description"
+                    name="description"
+                    :value="$task->description" />
 
-                <textarea name="description"
-                    class="form-control">{{ old('description', $task->description) }}</textarea>
+                <x-form.select
+                    label="Status"
+                    name="status"
+                    :options="['pending' => 'Pending', 'in_progress' => 'In Progress', 'completed' => 'Completed']"
+                    :value="$task->status" />
 
-                @error('description')
-                <div class="error">{{ $message }}</div>
-                @enderror
+                <x-form.input
+                    label="Due Date"
+                    name="due_date"
+                    type="date"
+                    :value="$task->due_date?->format('Y-m-d') ?? ''" />
 
-            </div>
+                {{-- Buttons: stacked and full width on mobile, side by side from sm: up --}}
+                <div class="mt-2 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row">
+                    <x-button type="submit" class="w-full sm:w-auto">
+                        Update Task
+                    </x-button>
 
-            <div class="form-group">
+                    <x-button variant="secondary" :href="route('tasks.index')" class="w-full sm:w-auto">
+                        Cancel
+                    </x-button>
+                </div>
 
-                <label class="form-label">Status</label>
+            </form>
 
-                <select name="status" class="form-control">
-
-                    @foreach([
-                    'pending' => 'Pending',
-                    'in_progress' => 'In Progress',
-                    'completed' => 'Completed'
-                    ] as $value => $label)
-
-                    <option value="{{ $value }}"
-                        @selected(old('status', $task->status) === $value)>
-                        {{ $label }}
-                    </option>
-
-                    @endforeach
-
-                </select>
-
-                @error('status')
-                <div class="error">{{ $message }}</div>
-                @enderror
-
-            </div>
-
-            <x-form.input
-                label="Due Date"
-                name="due_date"
-                type="date"
-                :value="$task->due_date?->format('Y-m-d') ?? ''" />
-
-            <x-button type="submit">
-                Update Task
-            </x-button>
-
-            <a href="{{ route('tasks.index') }}"
-                class="btn btn-secondary">
-                Cancel
-            </a>
-
-        </form>
+        </div>
 
     </div>
 

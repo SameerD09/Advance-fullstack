@@ -1,23 +1,25 @@
 {{--
     Reusable delete button.
     Usage: <x-delete-form :action="route('students.destroy', $student)" />
+           <x-delete-form :action="..." size="sm" />   (smaller, for table rows)
 --}}
 @props([
 'action',
 'label' => 'Delete',
-'confirm' => 'Are you sure you want to delete this record?'
+'confirm' => 'Are you sure you want to delete this record?',
+'size' => 'md',
 ])
 
 <form action="{{ $action }}"
     method="POST"
-    class="inline-form"
+    class="inline-flex"
     onsubmit="return confirm('{{ $confirm }}')">
 
     @csrf
     @method('DELETE')
 
-    <button type="submit" {{ $attributes->merge(['class' => 'btn btn-danger']) }}>
+    <x-button type="submit" variant="danger" :size="$size" {{ $attributes }}>
         {{ $label }}
-    </button>
+    </x-button>
 
 </form>

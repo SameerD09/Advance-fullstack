@@ -1,65 +1,50 @@
+{{-- Workshop 6: the form sits in a white panel - full width on mobile, max-w-2xl on larger screens --}}
 <x-layouts.app title="Create Task">
 
-    <x-page-header
-        title="Create Task"
-        description="Add a new task to your task manager" />
+    <div class="mx-auto w-full max-w-2xl">
 
-    <div class="card">
+        <x-page-header
+            title="Create Task"
+            description="Add a new task to your task manager" />
 
-        <form action="{{ route('tasks.store') }}" method="POST">
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
-            @csrf
+            <form action="{{ route('tasks.store') }}" method="POST">
 
-            <x-form.input
-                label="Task Title"
-                name="title" />
+                @csrf
 
-            <div class="form-group">
+                <x-form.input
+                    label="Task Title"
+                    name="title" />
 
-                <label class="form-label">Description</label>
+                <x-form.textarea
+                    label="Description"
+                    name="description" />
 
-                <textarea name="description"
-                    class="form-control">{{ old('description') }}</textarea>
+                <x-form.select
+                    label="Status"
+                    name="status"
+                    :options="['pending' => 'Pending', 'in_progress' => 'In Progress', 'completed' => 'Completed']" />
 
-                @error('description')
-                <div class="error">{{ $message }}</div>
-                @enderror
+                <x-form.input
+                    label="Due Date"
+                    name="due_date"
+                    type="date" />
 
-            </div>
+                {{-- Buttons: stacked and full width on mobile, side by side from sm: up --}}
+                <div class="mt-2 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row">
+                    <x-button type="submit" class="w-full sm:w-auto">
+                        Save Task
+                    </x-button>
 
-            <div class="form-group">
+                    <x-button variant="secondary" :href="route('tasks.index')" class="w-full sm:w-auto">
+                        Cancel
+                    </x-button>
+                </div>
 
-                <label class="form-label">Status</label>
+            </form>
 
-                <select name="status" class="form-control">
-
-                    <option value="pending">Pending</option>
-                    <option value="in_progress">In Progress</option>
-                    <option value="completed">Completed</option>
-
-                </select>
-
-                @error('status')
-                <div class="error">{{ $message }}</div>
-                @enderror
-
-            </div>
-
-            <x-form.input
-                label="Due Date"
-                name="due_date"
-                type="date" />
-
-            <x-button type="submit">
-                Save Task
-            </x-button>
-
-            <a href="{{ route('tasks.index') }}"
-                class="btn btn-secondary">
-                Cancel
-            </a>
-
-        </form>
+        </div>
 
     </div>
 
