@@ -215,9 +215,9 @@
                     ${showOwner ? `<td class="${CELL} text-gray-700">${escapeHtml(course.owner)}</td>` : ''}
                     <td class="${CELL}">
                         <div class="flex items-center gap-2">
-                            <a href="/courses/${course.id}" class="${BUTTON_OUTLINE}">View</a>
-                            <a href="/courses/${course.id}/edit" class="${BUTTON_SECONDARY}">Edit</a>
-                            <form action="/courses/${course.id}" method="POST" class="inline-flex"
+                            <a href="{{ url('/courses') }}/${course.id}" class="${BUTTON_OUTLINE}">View</a>
+                            <a href="{{ url('/courses') }}/${course.id}/edit" class="${BUTTON_SECONDARY}">Edit</a>
+                            <form action="{{ url('/courses') }}/${course.id}" method="POST" class="inline-flex"
                                 onsubmit="return confirm('Delete this course?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
