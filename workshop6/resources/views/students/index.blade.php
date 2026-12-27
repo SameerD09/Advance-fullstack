@@ -191,9 +191,9 @@
                         <td class="${CELL} text-gray-700">${student.age ?? 'Not set'}</td>
                         <td class="${CELL}">
                             <div class="flex items-center gap-2">
-                                <a href="/students/${student.id}" class="${BUTTON_OUTLINE}">View</a>
-                                <a href="/students/${student.id}/edit" class="${BUTTON_SECONDARY}">Edit</a>
-                                <form action="/students/${student.id}" method="POST" class="inline-flex"
+                                <a href="{{ url('/students') }}/${student.id}" class="${BUTTON_OUTLINE}">View</a>
+                                <a href="{{ url('/students') }}/${student.id}/edit" class="${BUTTON_SECONDARY}">Edit</a>
+                                <form action="{{ url('/students') }}/${student.id}" method="POST" class="inline-flex"
                                     onsubmit="return confirm('Delete this student?')">
                                     <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                     <input type="hidden" name="_method" value="DELETE">
